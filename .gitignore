@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 *$py.class
+blogicum/static_dev/
 
 # C extensions
 *.so
