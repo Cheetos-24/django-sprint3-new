@@ -1,6 +1,6 @@
 from django.contrib import admin
-
 from blog.models import Category, Location, Post
+from blogicum.constants import EMPTY_VALUE_DISPLAY
 
 
 @admin.register(Category)
@@ -22,4 +22,4 @@ class PostAdmin(admin.ModelAdmin):
     list_editable = ('is_published',)
     list_filter = ('category', 'is_published')
     search_fields = ('title', 'text')
-    empty_value_display = '-пусто-'
+    empty_value_display = EMPTY_VALUE_DISPLAY

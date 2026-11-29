@@ -1,10 +1,10 @@
 from django.contrib.auth import get_user_model
 from django.db import models
-from django.utils import timezone
+from blog.managers import PostManager
+from blogicum.constants import MAX_LENGTH, STR_LIMIT
+
 
 User = get_user_model()
-
-MAX_LENGTH_NAME = 256
 
 
 class PublishedModel(models.Model):
@@ -22,13 +22,14 @@ class PublishedModel(models.Model):
 
     class Meta:
         abstract = True
+        ordering = ('-created_at',)
         verbose_name = 'объект'
         verbose_name_plural = 'объекты'
 
 
 class Category(PublishedModel):
     title = models.CharField(
-        max_length=MAX_LENGTH_NAME,
+        max_length=MAX_LENGTH,
         verbose_name='Заголовок'
     )
     description = models.TextField(verbose_name='Описание')
@@ -44,12 +45,12 @@ class Category(PublishedModel):
         verbose_name_plural = 'Категории'
 
     def __str__(self):
-        return self.title
+        return self.title[:STR_LIMIT]
 
 
 class Location(PublishedModel):
     name = models.CharField(
-        max_length=MAX_LENGTH_NAME,
+        max_length=MAX_LENGTH,
         verbose_name='Название места',
     )
 
@@ -58,25 +59,12 @@ class Location(PublishedModel):
         verbose_name_plural = 'Местоположения'
 
     def __str__(self):
-        return self.name
-
-
-class PostManager(models.Manager):
-    """Менеджер публикаций: правила видимости и сортировка в одном месте."""
-
-    def published(self):
-        return self.get_queryset().select_related(
-            'category', 'location', 'author',
-        ).filter(
-            is_published=True,
-            category__is_published=True,
-            pub_date__lte=timezone.now(),
-        ).order_by('-pub_date')
+        return self.title[:STR_LIMIT]
 
 
 class Post(PublishedModel):
     title = models.CharField(
-        max_length=MAX_LENGTH_NAME,
+        max_length=MAX_LENGTH,
         verbose_name='Заголовок'
     )
     text = models.TextField(verbose_name='Текст')
@@ -108,8 +96,9 @@ class Post(PublishedModel):
     objects = PostManager()
 
     class Meta:
+        ordering = ('-pub_date',)
         verbose_name = 'публикация'
         verbose_name_plural = 'Публикации'
 
     def __str__(self):
-        return self.title
+        return self.title[:STR_LIMIT]

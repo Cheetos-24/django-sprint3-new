@@ -1,31 +1,27 @@
 from django.shortcuts import get_object_or_404, render
-
 from blog.models import Category, Post
-
-POSTS_ON_MAIN = 5
+from blogicum.constants import POSTS_ON_MAIN_PAGE
 
 
 def index(request):
-    template = 'blog/index.html'
-    post_list = Post.objects.published()[:POSTS_ON_MAIN]
-    context = {'post_list': post_list}
-    return render(request, template, context)
+    posts = Post.objects.published()[:POSTS_ON_MAIN_PAGE]
+    return render(request, 'blog/index.html', {'post_list': posts})
 
 
-def post_detail(request, id):
-    template = 'blog/detail.html'
-    post = get_object_or_404(Post.objects.published(), id=id)
-    context = {'post': post}
-    return render(request, template, context)
+def post_detail(request, post_id):
+    post = get_object_or_404(Post.objects.published(), id=post_id)
+    return render(request, 'blog/detail.html', {'post': post})
 
 
 def category_posts(request, category_slug):
-    template = 'blog/category.html'
     category = get_object_or_404(
         Category,
         is_published=True,
-        slug=category_slug
+        slug=category_slug,
     )
-    post_list = Post.objects.published().filter(category=category)
-    context = {'category': category, 'post_list': post_list}
-    return render(request, template, context)
+    posts = category.posts.published()
+    return render(
+        request,
+        'blog/category.html',
+        {'category': category, 'post_list': posts},
+    )
