@@ -1,5 +1,6 @@
-from django.contrib import admin
 from blog.models import Category, Location, Post
+from django.contrib import admin
+
 from blogicum.constants import EMPTY_VALUE_DISPLAY
 
 

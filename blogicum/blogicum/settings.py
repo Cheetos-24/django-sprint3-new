@@ -1,6 +1,5 @@
 from pathlib import Path
 
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = "django-insecure-np=dik7++w_-!3*#-j8k@-84rwg#he^&vw$sr@5nnj2=b7m$@f"

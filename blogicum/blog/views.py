@@ -1,5 +1,6 @@
-from django.shortcuts import get_object_or_404, render
 from blog.models import Category, Post
+from django.shortcuts import get_object_or_404, render
+
 from blogicum.constants import POSTS_ON_MAIN_PAGE
 
 

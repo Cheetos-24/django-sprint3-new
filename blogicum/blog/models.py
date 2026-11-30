@@ -1,8 +1,8 @@
+from blog.managers import PostManager
 from django.contrib.auth import get_user_model
 from django.db import models
-from blog.managers import PostManager
-from blogicum.constants import MAX_LENGTH, STR_LIMIT
 
+from blogicum.constants import MAX_LENGTH, STR_LIMIT
 
 User = get_user_model()
 
@@ -23,8 +23,6 @@ class PublishedModel(models.Model):
     class Meta:
         abstract = True
         ordering = ('-created_at',)
-        verbose_name = 'объект'
-        verbose_name_plural = 'объекты'
 
 
 class Category(PublishedModel):
